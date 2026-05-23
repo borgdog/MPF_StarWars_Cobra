@@ -121,7 +121,7 @@
       priority: 2000
       key: attract_on
       show_tokens: 
-        lights: bg_luke, l_bg_obiwan
+        lights: bg_luke, l_bg_obiwan, l_train
     flash:
       speed: 4
       priority: 2000
@@ -167,7 +167,7 @@
       priority: 2000
       key: attract_on
       show_tokens: 
-        lights: bg_leia
+        lights: bg_leia, l_rescue
     flash:
       speed: 4
       priority: 2000
@@ -209,7 +209,7 @@
       priority: 2000
       key: attract_on
       show_tokens: 
-        lights: l_bg_han, l_bg_chewie
+        lights: l_bg_han, l_bg_chewie, l_escape
     flash:
       speed: 4
       priority: 2000
@@ -250,7 +250,7 @@
       priority: 2000
       key: attract_on
       show_tokens: 
-        lights: l_bg_c3p0, l_bg_r2d2
+        lights: l_bg_c3p0, l_bg_r2d2, l_deliver
     flash:
       speed: 4
       priority: 2000
