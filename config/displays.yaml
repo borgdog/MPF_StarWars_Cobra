@@ -204,5 +204,8 @@ show_player:
     tilt_clear:
         tiltFlash: stop
         tiltFlash2: stop
+    ball_starting:
+        tiltFlash: stop
+        tiltFlash2: stop
 
  
