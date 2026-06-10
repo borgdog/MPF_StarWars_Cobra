@@ -6,10 +6,9 @@ auditor:
     - events
     - player
   events: 
-    - game_started 
-    - game_ended
     - extra_ball_awarded
+    - player_added
   player:
     - score
-    # - game_time
+    - game_time
   num_player_top_records: 1

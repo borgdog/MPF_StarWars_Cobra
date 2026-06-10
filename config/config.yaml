@@ -92,8 +92,8 @@ player_vars:
     tickint:
         value_type: float
         initial_value: 0.200
-    # game_time:
-    #     initial_value: 0
+    game_time:
+        initial_value: 0
 
 machine:
   balls_installed: 4
