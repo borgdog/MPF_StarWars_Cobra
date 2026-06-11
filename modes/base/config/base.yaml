@@ -101,6 +101,8 @@ event_player:
 #############################################################
 
 variable_player:
+    timer_game_timer_tick:
+        game_time: 1
     reset_missions.1000:             #### track how many times main multiballs started
         mission_count: 1        #### currently controls flipper rotate of top lanes
 
