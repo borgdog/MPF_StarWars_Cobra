@@ -11,39 +11,31 @@ mode:
 #############################################################
 
 score_queue_player:
-    score_ten{not mode.alderaan_mb.active}:
+    score_one:
+        score: 1
+    score_ten{not mode.alderaan_mb}:
         score: 10 * game.balls_in_play if game.balls_in_play>0 else 10
     score_ten{mode.alderaan_mb.active}:
-        score: 1000
-    score_fifty{not mode.alderaan_mb.active}:
-        score: 50 * game.balls_in_play if game.balls_in_play>0 else 50
-    score_fifty{mode.alderaan_mb.active}:
         score: 1000
     score_hund{not mode.alderaan_mb.active}:
         score: 100 * game.balls_in_play if game.balls_in_play>0 else 100
     score_hund{mode.alderaan_mb.active}:
         score: 1000
-    score_2hund{not mode.alderaan_mb.active}:
-        score: 200 * game.balls_in_play if game.balls_in_play>0 else 200
-    score_2hund{mode.alderaan_mb.active}:
-        score: 1000
-    score_5hund{not mode.alderaan_mb.active}:
-        score: 500 * game.balls_in_play if game.balls_in_play>0 else 500
-    score_5hund{mode.alderaan_mb.active}:
-        score: 1000
     score_thou{not mode.alderaan_mb.active}:
         score: 1000 * game.balls_in_play if game.balls_in_play>0 else 1000
     score_thou{mode.alderaan_mb.active}:
         score: 1000
-    score_2thou{not mode.alderaan_mb.active}:
-        score: 2000 * game.balls_in_play if game.balls_in_play>0 else 2000
-    score_2thou{mode.alderaan_mb.active}:
-        score: 1000
     jackpot:
         score: 10000 * game.balls_in_play if game.balls_in_play>0 else 10000
     super_jackpot:
-        score: 20000 * game.balls_in_play if game.balls_in_play>0 else 20000
+        score: 100000 * game.balls_in_play if game.balls_in_play>0 else 100000
     score_skill_shot:
+        score: 10000
+    score_spinner_thou:
+        score: 1000
+    score_spinner_hund:
+        score: 100
+    score_spinner_10k:
         score: 10000
 
 #############################################################
@@ -64,19 +56,19 @@ event_player:
     left_sling_hit{machine.chimes_enable != 0}:
         score_ten 
     left_inlane_lit_hit{machine.chimes_enable != 0}:
-        score_5hund 
+        score_thou
     right_inlane_lit_hit{machine.chimes_enable != 0}:
-        score_5hund
+        score_thou
     left_inlane_unlit_hit{machine.chimes_enable != 0}:
         score_hund 
     right_inlane_unlit_hit{machine.chimes_enable != 0}:
         score_hund
     left_outlane_hit{machine.chimes_enable != 0}:
-        score_5hund
+        score_thou
     right_outlane_hit{machine.chimes_enable != 0}: 
-        score_5hund
+        score_thou
     droid_lock_hit{machine.chimes_enable != 0}:
-        score_5hund
+        score_thou
     extra_ball_hit{machine.chimes_enable != 0}:
         score_thou
     extra_ball_hit:
@@ -84,17 +76,17 @@ event_player:
     leias_hit{machine.chimes_enable != 0}:
         score_thou
 
-    spinner_left_spinner_hit{machine.chimes_enable != 0 and mode.spinnertimer.active==True and device.counters.super_spins.completed and hits %3 != 0}:       
-        score_2thou 
-    spinner_left_spinner_hit{machine.chimes_enable != 0 and mode.spinnertimer.active==False and device.counters.super_spins.completed and hits %3 != 0}: 
-        score_thou 
-    spinner_left_spinner_hit{machine.chimes_enable != 0 and mode.spinnertimer.active==True and not device.counters.super_spins.completed and hits %3 != 0}:  
-        score_thou
-    spinner_left_spinner_hit{machine.chimes_enable != 0 and mode.spinnertimer.active==False and not device.counters.super_spins.completed and hits %3 != 0}: 
-        score_hund
+    spinner_left_spinner_hit{machine.chimes_enable != 0 and mode.spinnertimer.active==True and device.counters.super_spins.completed}:         #lit spinner and super spins completed      and hits %3 != 0
+        score_spinner_10k 
+    spinner_left_spinner_hit{machine.chimes_enable != 0 and mode.spinnertimer.active==False and device.counters.super_spins.completed}:        #unlit spinner and super spins completed
+        score_spinner_thou 
+    spinner_left_spinner_hit{machine.chimes_enable != 0 and mode.spinnertimer.active==True and not device.counters.super_spins.completed}:     #lit spinner and super spins NOT completed
+        score_spinner_thou
+    spinner_left_spinner_hit{machine.chimes_enable != 0 and mode.spinnertimer.active==False and not device.counters.super_spins.completed}:    #unlit spinner and super spins NOT completed
+        score_spinner_hund
 
     outlanes_lit_hit{machine.chimes_enable != 0 and machine.tourney_mode == 1}:
-        super_jackpot
+        jackpot
 
 #############################################################
 # VARIABLE PLAYER:
@@ -110,7 +102,7 @@ variable_player:
         extra_balls:
             action: set
             int: 0
-
+                                        ########## the following are for faster scoring when chimes disabled
     dingwalls_hit{machine.chimes_enable == 0}:
         score: 10
     pop_1_hit{machine.chimes_enable == 0 and device.counters.super_droid.completed}:
@@ -124,27 +116,27 @@ variable_player:
     left_sling_hit{machine.chimes_enable == 0}:
         score: 10
     left_inlane_lit_hit{machine.chimes_enable == 0}:
-        score: 500 
+        score: 1000 
     right_inlane_lit_hit{machine.chimes_enable == 0}:
-        score: 500
+        score: 1000
     left_inlane_unlit_hit{machine.chimes_enable == 0}:
-        score: 200
+        score: 100
     right_inlane_unlit_hit{machine.chimes_enable == 0}:
-        score: 200
+        score: 100
     left_outlane_hit{machine.chimes_enable == 0}:
-        score: 500
+        score: 1000
     right_outlane_hit{machine.chimes_enable == 0}: 
-        score: 500
+        score: 1000
     droid_lock_hit{machine.chimes_enable == 0}:
-        score: 500
+        score: 1000
     extra_ball_hit{machine.chimes_enable == 0}:
         score: 1000
         
     leias_hit{machine.chimes_enable == 0}:
-        score: 500
+        score: 1000
 
     spinner_left_spinner_hit{(machine.chimes_enable == 0 or hits %3 == 0) and mode.spinnertimer.active==True and device.counters.super_spins.completed}:       
-        score: 2000
+        score: 1000
     spinner_left_spinner_hit{(machine.chimes_enable == 0 or hits %3 == 0) and mode.spinnertimer.active==False and device.counters.super_spins.completed}: 
         score: 1000
     spinner_left_spinner_hit{(machine.chimes_enable == 0 or hits %3 == 0) and mode.spinnertimer.active==True and not device.counters.super_spins.completed}:  
@@ -153,7 +145,7 @@ variable_player:
         score: 100
 
     outlanes_lit_hit{machine.chimes_enable == 0 and machine.tourney_mode == 1}:
-        score: 20000
+        score: 10000
 
 #############################################################
 # SHOTS
@@ -593,21 +585,28 @@ state_machines:
                 label: no MB completed
             ds_complete:
                 label: only ds mb completed
+                events_when_started: score_one
             droid_complete:
                 label: only droid mb completed
+                events_when_started: score_one
             sw_complete:
                 label: only sw mb completed
+                events_when_started: score_one
             ds_droid_complete:
                 label: ds and droid mb completed
+                events_when_started: score_one
             ds_sw_complete:
                 label: ds and sw mb completed
+                events_when_started: score_one
             droid_sw_complete:
                 label: droid and sw mb completed
+                events_when_started: score_one
             all_complete:
                 label: all mb completed
+                events_when_started: score_one
             lock_enabled:                   #must reenable mb lock to actually start tnm mode
                 label: ready to roll
-                events_when_started: tnm_qualified
+                events_when_started: tnm_qualified, score_one
 
         transitions:
             - source: start

@@ -13,11 +13,7 @@ master_volume:
 player1_score:
   expire: null
   expire_secs: null
-  value: 411610
-player2_score:
-  expire: null
-  expire_secs: null
-  value: 75260
+  value: 12100
 tourney_mode:
   expire: null
   expire_secs: null

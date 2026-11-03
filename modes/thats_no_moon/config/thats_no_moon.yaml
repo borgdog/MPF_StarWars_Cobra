@@ -293,7 +293,7 @@ variable_player:
     tnm_jackpots_unlit_hit{machine.chimes_enable == 0}:
         score: 1000
     tnm_jackpots_lit_hit{machine.chimes_enable == 0}:
-        score: 20000
+        score: 10000
     shot_tnm_portal_hit{machine.chimes_enable == 0}:
         score: 1000
 

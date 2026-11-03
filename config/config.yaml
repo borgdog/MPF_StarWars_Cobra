@@ -23,7 +23,7 @@ hardware:
 
 
 opp:
-    ports: COM6, COM7, COM8 # these are the COM ports for the Cobrapin boards
+    ports: /dev/ttyACM0, /dev/ttyACM1, /dev/ttyACM2 # COM4, COM5, COM6 # these are the COM ports for the Cobrapin boards
     poll_hz: 100
 
 
@@ -409,5 +409,5 @@ segment_display_player:
 #############################################################
 score_queues:
     score:
-        chimes: None, None, c_chime_3, c_chime_2, c_chime_1, None
+        chimes: c_chime_5, c_chime_4, c_chime_3, c_chime_2, c_chime_1, c_chime_0
         delay: 125ms

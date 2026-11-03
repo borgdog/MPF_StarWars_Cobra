@@ -51,7 +51,7 @@ shot_groups:
 
 event_player:
     storm_bank_lit_hit{machine.chimes_enable != 0}:
-        - score_5hund
+        - score_thou
     storm_bank_unlit_hit{machine.chimes_enable != 0}:
         - score_hund
 
@@ -61,7 +61,7 @@ event_player:
 
 variable_player:
     storm_bank_lit_hit{machine.chimes_enable == 0}:
-        score: 500
+        score: 1000
     storm_bank_unlit_hit{machine.chimes_enable == 0}:
         score: 100
 

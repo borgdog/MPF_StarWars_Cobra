@@ -234,7 +234,7 @@ shot_groups:
 
 event_player:
   multiball_jackpots_unlit_hit{machine.chimes_enable != 0}:
-    score_2hund
+    score_thou
   multiball_jackpots_lit_hit{machine.chimes_enable != 0}:
     jackpot
 
@@ -246,6 +246,6 @@ event_player:
 variable_player:
   
   multiball_jackpots_unlit_hit{machine.chimes_enable == 0}:
-    score: 200
+    score: 1000
   multiball_jackpots_lit_hit{machine.chimes_enable == 0}:
     score: 10000

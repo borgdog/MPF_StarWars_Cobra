@@ -61,7 +61,7 @@ shot_groups:
 
 event_player:
     leia_unlit_hit{machine.chimes_enable != 0}:
-        - score_2hund
+        - score_thou
     leia_lit_hit{machine.chimes_enable != 0}:
         - score_hund
     leia_hit{machine.chimes_enable != 0 and device.multiballs.rescue_insta_mb.balls_added_live > 0 or device.multiballs.leia_insta_mb.balls_added_live > 0}:      #jackpot during Rescue and Leia MB
@@ -73,7 +73,7 @@ event_player:
 
 variable_player:
     leia_unlit_hit{machine.chimes_enable == 0}:
-        score: 200
+        score: 1000
     leia_lit_hit{machine.chimes_enable == 0}:
         score: 100
     leia_hit{machine.chimes_enable == 0 and device.multiballs.rescue_insta_mb.balls_added_live > 0 or device.multiballs.leia_insta_mb.balls_added_live > 0}:      #jackpot during Rescue and Leia MB
@@ -95,22 +95,14 @@ multiballs:
 #############################################################
 
 show_player:
+
     multiball_leia_insta_mb_started:
-        leia_ball_save:
-            action: play
+        flash:
+            key: leia
+            speed: 4
+            show_tokens: 
+                led: shootagain
     multiball_leia_insta_mb_shoot_again_ended:
-        leia_ball_save:
+        flash:
+            key: leia
             action: stop
-
-#############################################################
-# SHOWS
-#############################################################
-
-shows:
-      leia_ball_save:
-        - duration: 0.25
-          lights:
-              l_shootagain: on
-        - duration: 0.25
-          lights:
-              l_shootagain: off
